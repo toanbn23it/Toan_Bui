@@ -1,0 +1,46 @@
+project:
+  name: agri-supply-chain-risk-optimization
+  random_state: 42
+
+data:
+  raw_path: data/raw/agri_supplychain_resilience.csv
+  fallback_raw_path: agri_supplychain_resilience.csv
+  processed_path: data/processed/preprocessed_data.csv
+  target: risk_level
+  original_target: model_predicted_risk
+  id_column: batch_id
+  test_size: 0.2
+
+models:
+  output_dir: models
+  preprocessor_path: models/preprocessor.pkl
+  model_path: models/ensemble_model.pkl
+  metrics_path: models/metrics.json
+
+features:
+  categorical:
+    - crop_type
+    - region
+    - season
+    - quality_grade
+    - supply_chain_stage
+    - climate_risk_level
+  numeric:
+    - yield_quantity_kg
+    - moisture_content_%
+    - avg_temperature_celsius
+    - transport_delay_hours
+    - equipment_downtime_hours
+    - storage_duration_days
+    - spoilage_loss_%
+    - resilience_index
+    - resource_utilization_%
+    - logistics_efficiency_score
+    - input_cost_per_kg
+    - final_market_price_per_kg
+
+optimization:
+  high_risk_labels:
+    - High
+  medium_risk_labels:
+    - Medium
